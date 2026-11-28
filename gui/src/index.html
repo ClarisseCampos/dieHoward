@@ -118,8 +118,23 @@
               </label>
               <div class="linha">
                 <select id="arquivo"></select>
-                <button type="button" id="btn-atualizar" class="btn-sec" title="Atualizar lista de livros">
-                  ↻
+                <button type="button" id="btn-atualizar" class="btn-sec btn-icone" title="Atualizar lista de livros" aria-label="Atualizar lista de livros">
+                  <svg class="icone-atualizar" width="26" height="26" viewBox="0 0 13 13" shape-rendering="crispEdges" aria-hidden="true">
+                    <rect class="refresh-anel" x="4" y="2" width="4" height="1" />
+                    <rect class="refresh-anel" x="2" y="3" width="2" height="1" />
+                    <rect class="refresh-anel" x="2" y="4" width="1" height="1" />
+                    <rect class="refresh-anel" x="1" y="5" width="1" height="5" />
+                    <rect class="refresh-anel" x="2" y="10" width="1" height="1" />
+                    <rect class="refresh-anel" x="2" y="11" width="2" height="1" />
+                    <rect class="refresh-anel" x="4" y="12" width="5" height="1" />
+                    <rect class="refresh-anel" x="9" y="11" width="2" height="1" />
+                    <rect class="refresh-anel" x="10" y="10" width="1" height="1" />
+                    <rect class="refresh-anel" x="11" y="5" width="1" height="5" />
+                    <rect class="refresh-seta" x="7" y="0" width="1" height="5" />
+                    <rect class="refresh-seta" x="8" y="1" width="1" height="3" />
+                    <rect class="refresh-seta" x="9" y="2" width="1" height="1" />
+                  </svg>
+                </button>
                 </button>
               </div>
             </div>
@@ -202,10 +217,15 @@
           </section>
         </main>
 
-        <footer class="rodape">
-          <span>DIEHOWARD / TEXTO → VOZ</span>
-          <span>PROCESSAMENTO LOCAL. SEM NUVEM.</span>
-        </footer>
+      <footer class="rodape">
+        <span>DIEHOWARD / TEXTO → VOZ</span>
+        <span class="rodape-contato">
+          DEV: CLARISSE CAMPOS
+          <a href="https://github.com/ClarisseCampos" target="_blank" rel="noopener noreferrer" data-externo aria-label="GitHub de Clarisse Campos (abre no navegador)">GITHUB</a>
+          <a href="https://www.linkedin.com/in/clarisse-campos-134093205/" target="_blank" rel="noopener noreferrer" data-externo aria-label="LinkedIn de Clarisse Campos (abre no navegador)">LINKEDIN</a>
+        </span>
+        <span>PROCESSAMENTO LOCAL. SEM NUVEM.</span>
+      </footer>
       </div>
     </div>
     <script type="module" src="main.js"></script>

@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="DieHoward: transforme livros em audiolivros com síntese de voz local." />
-    <meta name="theme-color" content="#c6f36b" />
+    <meta name="theme-color" content="#0a0c10" />
     <title>DieHoward — Laboratório de Áudio</title>
     <link rel="stylesheet" href="styles.css" />
   </head>
@@ -21,9 +21,7 @@
 
         <header class="topo">
           <div class="marca">
-            <div class="onda" aria-hidden="true">
-              <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
-            </div>
+            <img class="logo" src="icon.png" alt="" width="62" height="62" />
             <div>
               <p class="sobrelinha">LABORATÓRIO DE ÁUDIO</p>
               <h1>Die<span>/</span>Howard</h1>
@@ -57,7 +55,20 @@
               </label>
               <div class="linha">
                 <input id="pasta-entrada" type="text" spellcheck="false" autocomplete="off" />
-                <button type="button" id="btn-escolher-entrada" class="btn-sec">Abrir pasta</button>
+                <button type="button" id="btn-escolher-entrada" class="btn-sec btn-icone" title="Abrir pasta de entrada" aria-label="Abrir pasta de entrada">
+                  <svg class="icone-pasta" width="32" height="26" viewBox="0 0 16 13" shape-rendering="crispEdges" aria-hidden="true">
+                    <rect class="pasta-corpo" x="1" y="1" width="5" height="2" />
+                    <rect class="pasta-corpo" x="1" y="3" width="14" height="9" />
+                    <rect class="pasta-luz" x="1" y="3" width="14" height="1" />
+                    <rect class="pasta-sombra" x="1" y="10" width="14" height="2" />
+                    <rect class="pasta-borda" x="1" y="0" width="5" height="1" />
+                    <rect class="pasta-borda" x="0" y="1" width="1" height="12" />
+                    <rect class="pasta-borda" x="6" y="1" width="1" height="1" />
+                    <rect class="pasta-borda" x="6" y="2" width="10" height="1" />
+                    <rect class="pasta-borda" x="15" y="2" width="1" height="11" />
+                    <rect class="pasta-borda" x="0" y="12" width="16" height="1" />
+                  </svg>
+                </button>
               </div>
             </div>
 
@@ -65,7 +76,20 @@
               <label for="pasta-saida">Saída (áudios)</label>
               <div class="linha">
                 <input id="pasta-saida" type="text" spellcheck="false" autocomplete="off" />
-                <button type="button" id="btn-escolher-saida" class="btn-sec">Abrir pasta</button>
+                <button type="button" id="btn-escolher-saida" class="btn-sec btn-icone" title="Abrir pasta de saída" aria-label="Abrir pasta de saída">
+                  <svg class="icone-pasta" width="32" height="26" viewBox="0 0 16 13" shape-rendering="crispEdges" aria-hidden="true">
+                    <rect class="pasta-corpo" x="1" y="1" width="5" height="2" />
+                    <rect class="pasta-corpo" x="1" y="3" width="14" height="9" />
+                    <rect class="pasta-luz" x="1" y="3" width="14" height="1" />
+                    <rect class="pasta-sombra" x="1" y="10" width="14" height="2" />
+                    <rect class="pasta-borda" x="1" y="0" width="5" height="1" />
+                    <rect class="pasta-borda" x="0" y="1" width="1" height="12" />
+                    <rect class="pasta-borda" x="6" y="1" width="1" height="1" />
+                    <rect class="pasta-borda" x="6" y="2" width="10" height="1" />
+                    <rect class="pasta-borda" x="15" y="2" width="1" height="11" />
+                    <rect class="pasta-borda" x="0" y="12" width="16" height="1" />
+                  </svg>
+                </button>
               </div>
             </div>
 
@@ -167,7 +191,7 @@
                 <span>PROCESSAMENTO</span>
                 <span id="progresso-pct">0%</span>
               </div>
-              <progress id="barra" value="0" max="100"></progress>
+              <div id="barra" class="blocos" role="progressbar" aria-label="Progresso da síntese" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
             </div>
 
             <div class="logs-topo">

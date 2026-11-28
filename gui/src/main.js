@@ -23,13 +23,20 @@ const pastaSaida = document.getElementById("pasta-saida");
 const autoAbrir = document.getElementById("auto-abrir");
 const avisoConfig = document.getElementById("aviso-config");
 const chips = document.querySelectorAll("#chips-vel button");
+const TOTAL_BLOCOS = 20;
+for (let i = 0; i < TOTAL_BLOCOS; i++) barra.appendChild(document.createElement("span"));
+const blocos = barra.children;
 
 let avisoTimer = null;
 let ultimoDestinoConcluido = "";
 
 function atualizarProgresso(valor) {
   const pct = Math.max(0, Math.min(100, Number(valor) || 0));
-  barra.value = pct;
+  const acesos = Math.floor((pct / 100) * TOTAL_BLOCOS);
+  for (let i = 0; i < TOTAL_BLOCOS; i++) {
+    blocos[i].classList.toggle("aceso", i < acesos);
+  }
+  barra.setAttribute("aria-valuenow", Math.round(pct));
   if (progressoPct) {
     progressoPct.textContent = `${Math.round(pct)}%`;
   }

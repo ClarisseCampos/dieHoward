@@ -23,6 +23,8 @@ const pastaSaida = document.getElementById("pasta-saida");
 const autoAbrir = document.getElementById("auto-abrir");
 const avisoConfig = document.getElementById("aviso-config");
 const chips = document.querySelectorAll("#chips-vel button");
+
+// Barra de progresso em blocos
 const TOTAL_BLOCOS = 20;
 for (let i = 0; i < TOTAL_BLOCOS; i++) barra.appendChild(document.createElement("span"));
 const blocos = barra.children;
@@ -280,6 +282,20 @@ if (typeof listen === "function") {
 }
 
 btnAtualizar.addEventListener("click", carregarLivros);
+
+// Links de contato (rodapé): abrem no navegador padrão, nunca dentro da janela do app
+const emTauri = Boolean(window.__TAURI__);
+document.querySelectorAll("a[data-externo]").forEach((link) => {
+  link.addEventListener("click", async (e) => {
+    if (!emTauri) return; // no navegador comum, o link abre normalmente
+    e.preventDefault();
+    try {
+      await invoke("plugin:opener|open_url", { url: link.href });
+    } catch (err) {
+      adicionarLog("Não foi possível abrir o link (" + link.href + "): " + err);
+    }
+  });
+});
 
 btnIniciar.addEventListener("click", async () => {
   const arquivo = selectArquivo.value;
